@@ -1,0 +1,123 @@
+# Matplotlib Basics – Python Data Visualization
+
+## About the Project
+
+This project covers the fundamental operations of **Matplotlib** using simple Python examples.
+
+Matplotlib is a Python library used for creating graphs, charts, and visual representations of data.
+
+It helps us understand patterns, trends, relationships, and distributions in datasets.
+
+This project is designed for beginners who want to learn data visualization before moving into Data Science, Machine Learning, and Artificial Intelligence.
+
+## Topics Covered
+
+### 1. Line Plot
+- Creating basic line graphs
+- Multiple line plots
+- Changing line colors and styles
+- Adding markers
+
+### 2. Bar Charts
+- Vertical bar charts
+- Horizontal bar charts
+- Comparing different categories
+
+### 3. Scatter Plot
+- Visualizing relationships between two variables
+- Understanding data distribution
+
+### 4. Histogram
+- Understanding frequency distributions
+- Using bins
+- Visualizing numerical data
+
+### 5. Pie Chart
+- Representing proportions
+- Displaying percentages
+- Using labels
+
+### 6. Box Plot
+- Understanding data distribution
+- Identifying outliers
+- Visualizing quartiles
+
+### 7. Subplots
+- Creating multiple graphs in one figure
+- Comparing different visualizations
+
+### 8. Mathematical Functions
+- Plotting polynomial functions
+- Plotting sine and cosine functions
+- Using NumPy with Matplotlib
+
+### 9. Graph Customization
+- Titles and labels
+- Colors and markers
+- Line width and styles
+- Grid and axis ticks
+- Figure size
+
+### 10. Saving Graphs
+- Saving visualizations using `savefig()`
+- Exporting graphs as image files
+
+## Technologies Used
+
+- Python
+- Matplotlib
+- NumPy
+- VS Code
+
+## Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone <your-repository-url>
+   ```
+
+2. Navigate into the project:
+
+   ```bash
+   cd matplotlib-basics
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Run the Python file:
+
+   ```bash
+   python matplotlib_operations.py
+   ```
+
+## Project Structure
+
+```text
+matplotlib-basics/
+│
+├── matplotlib_operations.py
+├── README.md
+└── requirements.txt
+```
+
+## Learning Objectives
+
+The main objective of this project is to understand how to visualize numerical and categorical data using Matplotlib.
+
+These concepts provide a foundation for:
+
+- Data Analysis
+- Data Visualization
+- Exploratory Data Analysis (EDA)
+- Data Science
+- Machine Learning
+- Artificial Intelligence
+
+## Author
+
+Created as part of my Python and Data Science learning journey.
