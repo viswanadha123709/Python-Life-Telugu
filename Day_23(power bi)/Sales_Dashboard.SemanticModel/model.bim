@@ -1,0 +1,90 @@
+{
+  "name": "Sales_Dashboard",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Sales",
+        "columns": [
+          { "name": "OrderID", "dataType": "int64", "sourceColumn": "OrderID", "summarizeBy": "none" },
+          { "name": "OrderDate", "dataType": "dateTime", "sourceColumn": "OrderDate", "formatString": "yyyy-mm-dd", "summarizeBy": "none" },
+          { "name": "Region", "dataType": "string", "sourceColumn": "Region", "summarizeBy": "none" },
+          { "name": "Category", "dataType": "string", "sourceColumn": "Category", "summarizeBy": "none" },
+          { "name": "Product", "dataType": "string", "sourceColumn": "Product", "summarizeBy": "none" },
+          { "name": "Units", "dataType": "int64", "sourceColumn": "Units", "summarizeBy": "sum" },
+          { "name": "UnitPrice", "dataType": "double", "sourceColumn": "UnitPrice", "summarizeBy": "average" },
+          { "name": "UnitCost", "dataType": "double", "sourceColumn": "UnitCost", "summarizeBy": "average" },
+          { "name": "Revenue", "dataType": "double", "sourceColumn": "Revenue", "summarizeBy": "sum" },
+          { "name": "Profit", "dataType": "double", "sourceColumn": "Profit", "summarizeBy": "sum" }
+        ],
+        "measures": [
+          {
+            "name": "Total Revenue",
+            "expression": "SUM('Sales'[Revenue])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Total Profit",
+            "expression": "SUM('Sales'[Profit])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Total Units Sold",
+            "expression": "SUM('Sales'[Units])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Profit Margin",
+            "expression": "DIVIDE([Total Profit], [Total Revenue], 0)",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(",
+                "        type table [OrderID = Int64.Type, OrderDate = date, Region = text, Category = text, Product = text, Units = Int64.Type, UnitPrice = number, UnitCost = number, Revenue = number, Profit = number],",
+                "        {",
+                "            {1001, #date(2026, 1, 12), \"South\", \"Electronics\", \"Laptop\", 5, 55000, 42000, 275000, 65000},",
+                "            {1002, #date(2026, 1, 24), \"North\", \"Office Supplies\", \"Printer Paper\", 40, 350, 220, 14000, 5200},",
+                "            {1003, #date(2026, 2, 5), \"West\", \"Furniture\", \"Office Chair\", 10, 6500, 4400, 65000, 21000},",
+                "            {1004, #date(2026, 2, 18), \"East\", \"Electronics\", \"Wireless Mouse\", 35, 800, 450, 28000, 12250},",
+                "            {1005, #date(2026, 3, 3), \"South\", \"Furniture\", \"Study Desk\", 6, 12000, 8500, 72000, 21000},",
+                "            {1006, #date(2026, 3, 21), \"North\", \"Electronics\", \"Monitor\", 8, 14000, 10200, 112000, 30400},",
+                "            {1007, #date(2026, 4, 9), \"West\", \"Office Supplies\", \"Notebook Pack\", 60, 250, 140, 15000, 6600},",
+                "            {1008, #date(2026, 4, 27), \"East\", \"Furniture\", \"Bookshelf\", 7, 8500, 5900, 59500, 18200},",
+                "            {1009, #date(2026, 5, 14), \"South\", \"Electronics\", \"Keyboard\", 22, 1500, 900, 33000, 13200},",
+                "            {1010, #date(2026, 5, 29), \"North\", \"Furniture\", \"Conference Table\", 3, 28000, 20500, 84000, 22500},",
+                "            {1011, #date(2026, 6, 11), \"West\", \"Electronics\", \"Tablet\", 9, 24000, 18000, 216000, 54000},",
+                "            {1012, #date(2026, 6, 25), \"East\", \"Office Supplies\", \"Ink Cartridge\", 18, 1200, 750, 21600, 8100},",
+                "            {1013, #date(2026, 7, 8), \"South\", \"Office Supplies\", \"File Folder Set\", 50, 300, 180, 15000, 6000},",
+                "            {1014, #date(2026, 7, 22), \"North\", \"Electronics\", \"Headphones\", 16, 3200, 2100, 51200, 17600},",
+                "            {1015, #date(2026, 8, 6), \"West\", \"Furniture\", \"Visitor Chair\", 12, 4800, 3200, 57600, 19200},",
+                "            {1016, #date(2026, 8, 19), \"East\", \"Electronics\", \"Webcam\", 14, 2800, 1750, 39200, 14700},",
+                "            {1017, #date(2026, 9, 4), \"South\", \"Electronics\", \"Laptop\", 4, 55000, 42000, 220000, 52000},",
+                "            {1018, #date(2026, 9, 18), \"North\", \"Office Supplies\", \"Whiteboard Marker\", 45, 220, 120, 9900, 4500},",
+                "            {1019, #date(2026, 10, 10), \"West\", \"Electronics\", \"Monitor\", 11, 14000, 10200, 154000, 41800},",
+                "            {1020, #date(2026, 10, 28), \"East\", \"Furniture\", \"Study Desk\", 5, 12000, 8500, 60000, 17500}",
+                "        }",
+                "    )",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
