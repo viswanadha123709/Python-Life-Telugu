@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Basic Calculator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 380px;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 6px;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 22px;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input[type="number"]:focus {
+            border-color: #2563eb;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 18px 0 14px;
+        }
+
+        .btn-op {
+            padding: 12px 0;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .btn-op:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-op.active {
+            background: #0f172a;
+        }
+
+        .btn-clear {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #475569;
+            background: #e2e8f0;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .btn-clear:hover {
+            background: #cbd5e1;
+        }
+
+        .box {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .result-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+        }
+
+        .expression {
+            font-size: 14px;
+            margin-bottom: 4px;
+            color: #047857;
+        }
+
+        .answer {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .error-box {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .hint-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Basic Calculator</h1>
+        <p class="subtitle">Pure HTML, CSS &amp; Django Template Language (No JavaScript)</p>
+
+        <form method="POST" action="{% url 'home' %}">
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="num1">First Number</label>
+                <input type="number" step="any" id="num1" name="num1" value="{{ num1 }}" placeholder="Enter first number" required>
+            </div>
+
+            <div class="field">
+                <label for="num2">Second Number</label>
+                <input type="number" step="any" id="num2" name="num2" value="{{ num2 }}" placeholder="Enter second number" required>
+            </div>
+
+            <div class="buttons">
+                {% for value, label, title in operations %}
+                    <button
+                        type="submit"
+                        name="operation"
+                        value="{{ value }}"
+                        title="{{ title }}"
+                        class="btn-op {% if operation == value %}active{% endif %}"
+                    >{{ label }}</button>
+                {% endfor %}
+            </div>
+        </form>
+
+        <a href="{% url 'home' %}" class="btn-clear">Clear</a>
+
+        {% if error %}
+            <div class="box error-box">
+                {{ error }}
+            </div>
+        {% elif result is not None %}
+            <div class="box result-box">
+                <p class="expression">{{ num1 }} {{ symbol }} {{ num2 }} =</p>
+                <p class="answer">{{ result }}</p>
+            </div>
+        {% else %}
+            <div class="box hint-box">
+                Enter two numbers and click an operator button to calculate.
+            </div>
+        {% endif %}
+
+        <p class="footer">Day 22 &bull; Django Part-2</p>
+    </div>
+</body>
+</html>
